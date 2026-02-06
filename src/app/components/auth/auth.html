@@ -1,0 +1,47 @@
+<div class="login-container">
+
+    <div class="login-card">
+
+        <div class="login-header">
+            <h2>UsersApp</h2>
+            <p>Welcome back</p>
+        </div>
+
+        <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
+
+            <!-- USERNAME -->
+            <div class="form-group">
+                <label>Username</label>
+                <input 
+                    type="text"
+                    name="username"
+                    [(ngModel)]="user.username"
+                    required>
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="form-group">
+                <label>Password</label>
+
+                <div class="password-container">
+                    <input 
+                        [type]="showPassword ? 'text' : 'password'"
+                        name="password"
+                        [(ngModel)]="user.password"
+                        required>
+
+                    <span (click)="togglePassword()">
+                        {{ showPassword ? 'Hide' : 'Show' }}
+                    </span>
+                </div>
+            </div>
+
+            <button class="btn-login">
+                Sign In
+            </button>
+
+        </form>
+
+    </div>
+
+</div>

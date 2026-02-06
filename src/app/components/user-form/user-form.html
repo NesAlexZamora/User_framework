@@ -1,0 +1,116 @@
+<div class="container-fluid user-form-container">
+    <div class="user-form-card">
+
+        <!-- HEADER -->
+        <div class="user-form-header">
+            <div class="icon-circle">
+                <i class="bi bi-person-vcard-fill"></i>
+            </div>
+
+            <div>
+                <h2>{{ (user.id > 0) ? 'Update User' : 'Create New User' }}</h2>
+                <p>
+                    {{ (user.id > 0)
+                    ? 'Edit the information of the selected user'
+                    : 'Register a new user in the system' }}
+                </p>
+            </div>
+        </div>
+
+        <!-- BODY -->
+        <div class="user-form-body">
+            <form (ngSubmit)="onSubmit(userForm)" #userForm="ngForm" class="form-grid">
+
+                <!-- Name -->
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" name="name" [(ngModel)]="user.name" #name="ngModel">
+                    @if (errors?.name) {
+                    <div class="text-danger">{{ errors.name }}</div>
+                    }
+                    @if (name.invalid && (name.dirty || name.touched)) {
+                    <small class="error">Name is required</small>
+                    }
+                </div>
+
+                <!-- Lastname -->
+                <div class="form-group">
+                    <label>Lastname</label>
+                    <input type="text" name="lastname" [(ngModel)]="user.lastname" #lastname="ngModel">
+                    @if (errors?.lastname) {
+                    <div class="text-danger">{{ errors.lastname }}</div>
+                    }
+                    @if (lastname.invalid && (lastname.dirty || lastname.touched)) {
+                    <small class="error">Lastname is required</small>
+                    }
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" name="email" [(ngModel)]="user.email" #email="ngModel">
+                    @if (errors?.email) {
+                    <div class="text-danger">{{ errors.email }}</div>
+                    }
+                    @if (email.invalid && (email.dirty || email.touched)) {
+                    <small class="error">Invalid email format</small>
+                    }
+                </div>
+
+                <!-- Username -->
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" name="username" minlength="8" [(ngModel)]="user.username" #username="ngModel">
+                    @if (errors?.username) {
+                    <div class="text-danger">{{ errors.username }}</div>
+                    }
+                    @if (username.invalid && (username.dirty || username.touched)) {
+                    <small class="error">Minimum 8 characters</small>
+                    }
+                </div>
+
+                @if (user.id == 0) {
+                <!-- Password -->
+                <div class="form-group full">
+                    <label>Password</label>
+                    <input type="password" name="password" minlength="6" [(ngModel)]="user.password"
+                        #password="ngModel">
+                    @if (errors?.password) {
+                    <div class="text-danger">{{ errors.password }}</div>
+                    }
+                    @if (password.invalid && (password.dirty || password.touched)) {
+                    <small class="error">Minimum 6 characters</small>
+                    }
+                </div>
+                }
+
+
+                <!-- ACTIONS -->
+                <div class="form-actions">
+                    <div class="form-note">
+                        <i class="bi bi-info-circle-fill"></i>
+                        All fields are required
+                    </div>
+
+                    <div class="buttons">
+                        <button type="submit" class="btn-primary">
+                            <i class="bi bi-save-fill"></i>
+                            {{ (user.id > 0) ? 'Update' : 'Create' }}
+                        </button>
+
+                        <button type="button" class="btn-secondary" (click)="onClear(userForm)">
+                            <i class="bi bi-x-circle-fill"></i>
+                            Clear
+                        </button>
+
+                        <button type="button" class="btn-secondary" (click)="goBack()">
+                            <i class="bi bi-arrow-left-circle-fill"></i>
+                            Atrás
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,147 @@
+/* ==============================
+   CONTAINER
+============================== */
+
+.login-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background: #ffffff;
+}
+
+/* ==============================
+   CARD LOGIN
+============================== */
+
+.login-card {
+  width: 100%;
+  max-width: 380px;   /* CLAVE */
+  padding: 40px;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  animation: fadeIn 0.6s ease;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.login-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.login-header h2 {
+  font-weight: 600;
+  color: #1f3c4d;
+  margin-bottom: 6px;
+}
+
+.login-header p {
+  font-size: 14px;
+  color: #6b7c85;
+}
+
+/* ==============================
+   FORM
+============================== */
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: #4a5c66;
+}
+
+/* ==============================
+   INPUTS
+============================== */
+
+.form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  outline: none;
+  font-size: 14px;
+  transition: 0.25s ease;
+}
+
+.form-group input:focus {
+  border-color: #2c5364;
+  box-shadow: 0 0 0 3px rgba(44,83,100,0.12);
+}
+
+/* ==============================
+   PASSWORD TOGGLE
+============================== */
+
+.password-container {
+  position: relative;
+}
+
+.password-container span {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  cursor: pointer;
+  color: #2c5364;
+  user-select: none;
+}
+
+/* ==============================
+   BUTTON
+============================== */
+
+.btn-login {
+  width: 100%;
+  padding: 13px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #1f3c4d, #2c5364);
+  color: #ffffff;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.btn-login:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(31,60,77,0.25);
+}
+
+/* ==============================
+   ANIMATION
+============================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==============================
+   MOBILE FIX
+============================== */
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 28px 22px;
+  }
+}

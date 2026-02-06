@@ -1,12 +1,12 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { UserApp } from './components/user-app';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  imports: [UserApp],
+  templateUrl: './app.html'
 })
 export class App {
-  protected readonly title = signal('5-user-app');
+  protected readonly title = signal('user-app');
 }

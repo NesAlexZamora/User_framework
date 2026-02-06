@@ -1,0 +1,134 @@
+/* ====== Layout ====== */
+.users-wrapper {
+  padding: 32px;
+}
+
+.users-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.title-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.title-section i {
+  font-size: 28px;
+  color: #2c5364;
+}
+
+.title-section h2 {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* ====== Glass Card ====== */
+.glass-card {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.12);
+}
+
+/* ====== Tabla ====== */
+.table-container {
+  overflow-x: auto;
+}
+
+.modern-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.modern-table thead {
+  background: linear-gradient(135deg, #1f3b47, #2c5364);
+  color: white;
+}
+
+.modern-table th,
+.modern-table td {
+  padding: 14px;
+  text-align: left;
+}
+
+.modern-table tbody tr {
+  transition: background .2s ease;
+}
+
+.modern-table tbody tr:hover {
+  background: rgba(0,0,0,.04);
+}
+
+/* ====== Username badge ====== */
+.username-badge {
+  background: #e8f0fe;
+  color: #1a73e8;
+  padding: 5px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+}
+
+/* ====== Buttons ====== */
+.btn-icon {
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  cursor: pointer;
+  transition: all .3s ease;
+}
+
+.btn-delete {
+  background: #e74c3c;
+}
+.btn-delete:hover {
+  background: #c0392b;
+  transform: scale(1.12);
+}
+
+.btn-edit {
+  background: #3498db;
+}
+.btn-edit:hover {
+  background: #217dbb;
+  transform: scale(1.12);
+}
+
+.btn-glass-primary {
+  background: linear-gradient(135deg, #1f3b47, #2c5364);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  padding: 10px 22px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+/* ================================================= */
+/* ================= RESPONSIVE ==================== */
+/* ================================================= */
+
+@media (max-width: 768px) {
+
+  .users-wrapper {
+    padding: 20px;
+  }
+
+  
+
+  
+}

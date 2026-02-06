@@ -1,0 +1,39 @@
+@if (paginator?.totalPages > 1) {
+<div class="paginator-wrapper">
+
+  <button 
+    class="nav-btn"
+    [class.disabled]="paginator.number === 0"
+    [routerLink]="[url, 0]">
+    <i class="bi bi-chevron-double-left"></i>
+  </button>
+
+  <button 
+    class="nav-btn"
+    [class.disabled]="paginator.number === 0"
+    [routerLink]="[url, paginator.number - 1]">
+    <i class="bi bi-chevron-left"></i>
+  </button>
+
+  <div class="page-status">
+    <span class="current">{{ paginator.number + 1 }}</span>
+    <span class="separator">/</span>
+    <span class="total">{{ paginator.totalPages }}</span>
+  </div>
+
+  <button 
+    class="nav-btn"
+    [class.disabled]="paginator.number === paginator.totalPages - 1"
+    [routerLink]="[url, paginator.number + 1]">
+    <i class="bi bi-chevron-right"></i>
+  </button>
+
+  <button 
+    class="nav-btn"
+    [class.disabled]="paginator.number === paginator.totalPages - 1"
+    [routerLink]="[url, paginator.totalPages - 1]">
+    <i class="bi bi-chevron-double-right"></i>
+  </button>
+
+</div>
+}

@@ -1,0 +1,75 @@
+<nav class="navbar navbar-expand-lg custom-navbar">
+  <div class="container-fluid">
+
+    <!-- Logo -->
+    <a class="navbar-brand d-flex align-items-center gap-2"
+       [routerLink]="login.isAuth ? '/users' : null">
+      <i class="bi bi-people-fill brand-icon"></i>
+      <span class="brand-text">UsersApp</span>
+    </a>
+
+    <!-- Botón responsive -->
+    <button class="navbar-toggler text-white" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Menú -->
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <!-- Links -->
+      <ul class="navbar-nav me-auto align-items-center gap-2 ms-lg-4">
+
+        @if (login.isAuth) {
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center gap-2"
+               routerLink="/users"
+               routerLinkActive="active-link"
+               [routerLinkActiveOptions]="{ exact: true }">
+              <i class="bi bi-house-fill"></i>
+              Home
+            </a>
+          </li>
+        }
+
+        @if (admin) {
+          <li class="nav-item">
+            <a class="nav-link d-flex align-items-center gap-2"
+               routerLink="/users/create"
+               routerLinkActive="active-link">
+              <i class="bi bi-person-plus-fill"></i>
+              New User
+            </a>
+          </li>
+        }
+
+      </ul>
+
+      <!-- Auth -->
+      <div class="d-flex align-items-center gap-3 auth-section">
+
+        @if (login.isAuth) {
+
+          <div class="user-info d-flex align-items-center gap-2">
+            <div class="avatar">
+              <i class="bi bi-person-fill"></i>
+            </div>
+            <span class="username">{{ login.user.username }}</span>
+
+            @if (admin) {
+              <span class="badge bg-warning text-dark">ADMIN</span>
+            }
+          </div>
+
+          <button (click)="handlerLogout()" class="btn btn-logout">
+            <i class="bi bi-box-arrow-right"></i>
+            Logout
+          </button>
+
+        }
+
+      </div>
+
+    </div>
+  </div>
+</nav>

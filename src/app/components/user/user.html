@@ -1,0 +1,65 @@
+<div class="users-wrapper">
+
+  <!-- Header -->
+  <div class="users-header">
+    <div class="title-section">
+      <i class="bi bi-people-fill"></i>
+      <h2>Listado de usuarios</h2>
+    </div>
+
+    @if (admin) {
+      <button class="btn-glass-primary" [routerLink]="['/users/create']">
+        <i class="bi bi-person-plus-fill"></i>
+        Create User
+      </button>
+    }
+  </div>
+
+  <!-- Tabla -->
+  <div class="glass-card table-container">
+
+    <table class="modern-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Lastname</th>
+          <th>Email</th>
+          <th>Username</th>
+          @if (admin) {
+            <th class="text-center">Remove</th>
+            <th class="text-center">Edit</th>
+          }
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (user of users; track $index) {
+          <tr>
+            <td data-label="Name">{{ user.name }}</td>
+            <td data-label="Lastname">{{ user.lastname }}</td>
+            <td data-label="Email">{{ user.email }}</td>
+            <td data-label="Username">
+              <span class="username-badge">{{ user.username }}</span>
+            </td>
+
+            @if (admin) {
+              <td data-label="Remove" class="text-center">
+                <button class="btn-icon btn-delete" (click)="onRemoveUser(user.id)">
+                  <i class="bi bi-trash-fill"></i>
+                </button>
+              </td>
+
+              <td data-label="Edit" class="text-center">
+                <button class="btn-icon btn-edit" [routerLink]="['/users/edit', user.id]">
+                  <i class="bi bi-pencil-fill"></i>
+                </button>
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <paginator [paginator]="paginator" [url]="'/users/page'" />
+  </div>
+</div>

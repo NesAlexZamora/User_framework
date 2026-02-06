@@ -1,0 +1,103 @@
+.custom-navbar {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  padding: 14px 32px;
+  border-radius: 0 0 20px 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(6px);
+}
+
+/* Logo */
+.brand-icon {
+  font-size: 1.9rem;
+  color: #4dd0e1;
+}
+
+.brand-text {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 1px;
+}
+
+/* Links */
+.nav-link {
+  color: #e0e0e0;
+  font-weight: 500;
+  padding: 9px 16px;
+  border-radius: 12px;
+  transition: all 0.25s ease;
+}
+
+.nav-link i {
+  font-size: 1.15rem;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Activo */
+.active-link {
+  background: #ffffff;
+  color: #203a43 !important;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Auth */
+.auth-section {
+  margin-left: auto;
+}
+
+.user-info {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+/* Avatar */
+.avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4dd0e1, #26c6da);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #0f2027;
+  font-size: 1.3rem;
+}
+
+/* Username */
+.username {
+  font-size: 0.95rem;
+}
+
+/* Logout */
+.btn-logout {
+  border: 1px solid #ff6b6b;
+  color: #ff6b6b;
+  padding: 7px 18px;
+  border-radius: 22px;
+  transition: all 0.3s ease;
+}
+
+.btn-logout:hover {
+  background: #ff6b6b;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Responsive */
+@media (max-width: 991px) {
+  .auth-section {
+    margin-top: 18px;
+    justify-content: center;
+  }
+
+  .nav-link {
+    width: 100%;
+    justify-content: center;
+  }
+}

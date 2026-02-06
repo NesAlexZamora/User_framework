@@ -1,0 +1,136 @@
+/* ===========================
+   PAGINATOR – High Quality UI (Centrado)
+   =========================== */
+
+.paginator-wrapper {
+  display: flex;               /* antes: inline-flex */
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 24px;
+  border-radius: 60px;
+  margin: 35px auto 0 auto;    /* centra horizontalmente y lo baja un poco */
+  width: fit-content;          /* se ajusta al contenido */
+  background: linear-gradient(135deg, #0b2530, #123f52);
+  position: relative;
+  box-shadow: 
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 2px rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+  animation: floatIn 0.6s ease-out;
+}
+
+/* Brillo sutil premium */
+.paginator-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    rgba(33, 200, 246, 0.15),
+    rgba(29, 140, 248, 0.05)
+  );
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* ===========================
+   BOTONES
+   =========================== */
+
+.nav-btn {
+  width: 46px;
+  height: 46px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: linear-gradient(135deg, #1d8cf8, #21c8f6);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  transition: all 0.25s ease;
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.35),
+    inset 0 1px 2px rgba(255, 255, 255, 0.2);
+  position: relative;
+  z-index: 1;
+}
+
+.nav-btn i {
+  font-size: 1.15rem;
+}
+
+.nav-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow:
+    0 10px 22px rgba(33, 200, 246, 0.6),
+    inset 0 1px 2px rgba(255, 255, 255, 0.25);
+}
+
+.nav-btn:active {
+  transform: scale(0.95);
+}
+
+/* Deshabilitado */
+.nav-btn.disabled {
+  opacity: 0.35;
+  pointer-events: none;
+  background: linear-gradient(135deg, #5a5a5a, #777777);
+  box-shadow: none;
+}
+
+/* ===========================
+   ESTADO DE PÁGINA
+   =========================== */
+
+.page-status {
+  min-width: 120px;
+  text-align: center;
+  padding: 8px 20px;
+  border-radius: 30px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.05)
+  );
+  backdrop-filter: blur(6px);
+  color: #e3f6ff;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.15),
+    0 4px 12px rgba(0, 0, 0, 0.35);
+  position: relative;
+  z-index: 1;
+}
+
+.page-status .current {
+  color: #21c8f6;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.page-status .separator {
+  margin: 0 6px;
+  opacity: 0.6;
+}
+
+.page-status .total {
+  opacity: 0.9;
+}
+
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
